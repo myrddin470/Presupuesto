@@ -14,356 +14,220 @@
 
 <!-- Manifest de la aplicación -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#8fa8d6">
+<meta name="theme-color" content="#15243b">
 
 
     <style>
-        :root {
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-            --card-bg: #ffffff;
-            --primary: #8fa8d6;
-            --primary-hover: #7a93c2;
-            
-            /* Colores Pastel */
-            --pastel-green: #d4edda;
-            --pastel-green-text: #155724;
-            --pastel-red: #ffd1d1;
-            --pastel-red-text: #721c24;
-            --pastel-blue: #d1e8ff;
-            --pastel-blue-text: #004085;
-            --pastel-yellow: #fff3cd;
-            --pastel-yellow-text: #856404;
-            --pastel-purple: #e2d4ed;
-            --pastel-purple-text: #4a2c5e;
-        }
+    :root {
+      color-scheme: light; --bg:#f4f6fa; --surface:#fff; --ink:#17243a; --muted:#64748b;
+      --line:#e1e7ef; --primary:#245bd5; --primary-hover:#1949b6; --success:#087d59;
+      --warning:#a75b08; --danger:#b42336; --gastos:#64748b; --ahorro:#2563eb; --ocio:#d68b1a; --otros:#8b5cc7;
+      --radius:14px; --shadow:0 2px 6px rgba(20,35,60,.045);
+      font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;min-height:100vh}
+    button,input,select{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a7c3ff;outline-offset:2px}
+    h1,h2,h3,p{margin:0} ul{margin:0;padding:0;list-style:none} input,select{min-width:0}
+    input:not([type=checkbox]):not([type=file]),select{width:100%;height:42px;padding:10px 12px;border:1px solid #d5deea;border-radius:8px;background:#fff;color:var(--ink);outline-offset:1px}
+    input::placeholder{color:#7b899d} input:focus,select:focus{border-color:var(--primary)}
+    .btn-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:8px;padding:10px 15px;min-height:42px;background:var(--primary);color:white;font-weight:600;white-space:nowrap;transition:background .15s}
+    .btn-action:hover{background:var(--primary-hover)}
+    .btn-secondary,.btn-export,.btn-import,.btn-register{background:#fff;border-color:#d5deea;color:#34465e;box-shadow:none}
+    .btn-secondary:hover,.btn-export:hover,.btn-import:hover,.btn-register:hover{background:#eef3fa}
+    #loginContainer{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(155deg,#e7eefb 0%,#f4f6fa 52%,#eff3f9 100%)}
+    .login-card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 55px #243a5d14;width:100%;max-width:420px;padding:34px}
+    .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+    .brand-mark{background:#245bd5;color:#fff;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;font-size:23px;font-weight:750;flex:none}
+    .login-card h2{font-size:24px;letter-spacing:-.7px;margin-bottom:6px}
+    .login-card p{color:var(--muted);margin-bottom:20px}
+    .login-card label,.field-label{font-size:12px;font-weight:650;color:#52647c;display:block;margin-bottom:5px}
+    .login-card input{margin-bottom:15px}.login-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    #loginError{display:none;margin-top:15px;color:var(--danger);background:#fff1f2;padding:10px;border-radius:8px;font-size:13px;overflow-wrap:anywhere}
+    #appContainer{display:none}
+    .header{background:#15243b;color:white;padding:18px max(24px,calc((100vw - 1400px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}.brand h1{font-size:19px;letter-spacing:-.35px;font-weight:650}
+    .brand-label{font-size:11px;color:#aab8cf;margin-top:2px}
+    .user-info{display:flex;align-items:center;gap:12px;color:#cbd5e1;font-size:12px;min-width:0}
+    #userEmailDisplay{overflow:hidden;text-overflow:ellipsis;max-width:240px;white-space:nowrap}
+    .btn-logout{background:transparent;color:#e5edf9;border:1px solid #516179;font-size:12px;min-height:35px;padding:7px 12px}
+    .btn-logout:hover{background:#2b3d58}
+    .workspace{max-width:1448px;margin:auto;padding:26px 24px 40px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+    .section-title h2{font-size:25px;letter-spacing:-.65px;font-weight:700}
+    .section-title p{color:var(--muted);font-size:13px;margin-top:3px}
+    .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .date-selector{display:flex;align-items:center;gap:0;background:white;border:1px solid #d5deea;border-radius:9px;overflow:hidden}
+    .date-selector button{background:#fff;border:0;color:#435775;padding:10px 13px;font-size:19px;line-height:1;min-height:40px}
+    .date-selector button:hover{background:#e8effb;color:var(--primary)}
+    .date-selector select{height:40px;width:auto;border:0;border-left:1px solid #edf0f5;border-radius:0;font-weight:600;padding:7px 10px}
+    .date-selector select:last-of-type{border-right:1px solid #edf0f5}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 19px;box-shadow:var(--shadow);min-width:0}
+    .metric-label{color:var(--muted);font-size:12px;font-weight:650;display:block;margin-bottom:9px}
+    .metric strong{display:block;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.9px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .metric small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+    .metric.highlight{background:#eaf1ff;border-color:#cddcff}.metric.highlight .metric-label{color:#335797}
+    .metric.highlight strong{color:var(--primary)}.metric.pending strong{color:var(--warning)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}
+    .card h3{font-size:16px;font-weight:650;letter-spacing:-.2px;margin-bottom:14px}
+    .top-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:26px;align-items:start}
+    .top-grid .card{height:100%}
+    .summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .summary-head h3{margin:0}.summary-head strong{font-variant-numeric:tabular-nums;color:var(--primary);font-size:14px;white-space:nowrap}
+    .allocation-bar{height:13px;background:#e8edf4;display:flex;border-radius:20px;overflow:hidden;margin-bottom:17px}
+    .allocation-bar span{width:0;flex-shrink:0;transition:width .2s}
+    .category-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin-bottom:18px}
+    .summary-item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;min-width:0}
+    .summary-item .category-name{display:flex;align-items:center;gap:7px;min-width:0}
+    .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+    .summary-value{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .summary-value small{font-weight:500;color:var(--muted);margin-left:4px}
+    .balance-line{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .balance-line label{font-size:13px;font-weight:600}.balance-line .balance-input{display:flex;gap:7px;max-width:225px;width:60%}.balance-input input{text-align:right}
+    .form-ingresos{display:grid;gap:9px}
+    .form-ingresos-row{display:grid;grid-template-columns:minmax(115px,1fr) minmax(90px,1fr) auto;gap:8px;align-items:end}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+    .section-heading h2{font-size:20px;letter-spacing:-.4px}.section-heading p{color:var(--muted);font-size:13px}
+    .record-list{max-height:300px;overflow:auto;scrollbar-width:thin}
+    .record-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #edf1f6}
+    .record-item:last-child{border-bottom:0}
+    .record-info{min-width:0;flex:1}
+    .record-header-info{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+    .record-header-info strong{font-size:13px;overflow-wrap:anywhere}.bank-tag,.badge{font-size:11px;color:#51647a;font-weight:600;background:#eff3f8;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+    .badge-ingreso{color:var(--success);background:#e9f7f0}
+    .record-amount{font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
+    .record-actions{display:flex;align-items:center;gap:7px}
+    .transfer-check{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--warning);font-weight:600;cursor:pointer;white-space:nowrap}
+    .transfer-check.done{color:var(--success)}.transfer-check input{accent-color:var(--success);margin:0;cursor:pointer}
+    .delete-btn{border:1px solid #e0e7ef;background:#fff;color:#77869b;border-radius:6px;width:28px;height:28px;display:grid;place-items:center;font-size:15px;flex:none}
+    .delete-btn:hover{color:var(--danger);background:#fff1f2;border-color:#ffd5dc}
+    .empty-state{padding:14px 0;text-align:center;color:var(--muted);font-size:12px}
+    .alert-box{display:none;padding:12px 15px;margin-bottom:16px;border:1px solid #f5c2c7;background:#fff1f2;color:#991b30;border-radius:9px;font-weight:600}
+    .alert-box.success{background:#ecfdf3;border-color:#b7ebce;color:#087d59}
+    @media(max-width:1100px){.dist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.header{padding:14px 16px;gap:10px}.brand h1{font-size:16px}.brand-label,#userEmailDisplay{display:none}.brand-mark{width:34px;height:34px;font-size:20px}.workspace{padding:19px 14px 28px}.toolbar{gap:12px}.section-title h2{font-size:22px}.controls{width:100%}.date-selector{flex:1}.date-selector select:first-of-type{flex:1}.btn-export,.btn-import{font-size:12px;padding:8px 10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:14px 12px}.metric strong{font-size:22px}.metric small{font-size:11px}.top-grid{grid-template-columns:1fr;gap:12px}.card{padding:15px}.dist-card{padding:0}.dist-grid{gap:11px}}
+    @media(max-width:470px){.dist-grid{grid-template-columns:1fr}.controls{gap:6px}.date-selector{width:100%;flex-basis:100%}.btn-export,.btn-import{flex:1}.form-ingresos-row{grid-template-columns:1fr 1fr}.form-ingresos-row .btn-action{grid-column:1/-1}.category-summary{gap:10px;grid-template-columns:1fr}.balance-line{flex-wrap:wrap}.balance-line .balance-input{max-width:none;width:100%}.metric strong{font-size:19px}.metric-label{font-size:11px}.metric small{font-size:10px}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px;
-            min-height: 100vh;
-        }
-
-        /* --- PANTALLA DE LOGIN --- */
-        #loginContainer {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 80vh;
-        }
-
-        .login-card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        .login-card h2 {
-            margin-bottom: 20px;
-            color: var(--text-color);
-        }
-
-        .login-card input {
-            width: 100%;
-            margin-bottom: 15px;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-
-        .login-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        
-        .login-buttons button {
-            flex: 1;
-        }
-
-        .btn-register {
-            background-color: #ffd3b6;
-            color: #333;
-        }
-        .btn-register:hover {
-            background-color: #ffc299;
-        }
-
-        #loginError {
-            color: var(--pastel-red-text);
-            background: var(--pastel-red);
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            margin-top: 15px;
-            display: none;
-        }
-
-        /* --- APLICACIÓN PRINCIPAL --- */
-        #appContainer {
-            display: none;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        /* Header y Controles */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .btn-logout {
-            background-color: #ffb3b3;
-            color: #900;
-            padding: 8px 12px;
-        }
-        .btn-logout:hover { background-color: #ff8080; }
-
-        .controls {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        /* Selector de Fecha */
-        .date-selector {
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-
-        .date-selector button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 12px;
-            cursor: pointer;
-            font-size: 14px;
-            border-radius: 0;
-            transition: background 0.2s;
-        }
-
-        .date-selector button:hover { background: var(--primary-hover); }
-
-        .date-selector select {
-            border: none;
-            background: transparent;
-            padding: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #444;
-            outline: none;
-            cursor: pointer;
-            -webkit-appearance: auto;
-            border-left: 1px solid #eee;
-            border-right: 1px solid #eee;
-        }
-
-        select, input[type="text"], input[type="number"] {
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            outline: none;
-            font-size: 14px;
-            width: 100%;
-        }
-
-        .btn-action {
-            padding: 10px 15px;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
-            white-space: nowrap;
-        }
-
-        .btn-action:hover { background-color: var(--primary-hover); }
-        .btn-export { background-color: #a8e6cf; color: #222; }
-        .btn-import { background-color: #ffd3b6; color: #222; }
-
-        /* Tarjetas */
-        .card {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            margin-bottom: 15px;
-            font-size: 16px;
-            color: #444;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 8px;
-        }
-
-        /* Grid Superior */
-        .top-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
-            margin-bottom: 10px;
-        }
-
-        .form-ingresos {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .form-ingresos-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 10px;
-            align-items: center;
-        }
-
-        /* Resumen */
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .badge {
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .badge-ingreso { background: var(--pastel-green); color: var(--pastel-green-text); }
-        .badge-gasto { background: var(--pastel-red); color: var(--pastel-red-text); }
-        .badge-ahorro { background: var(--pastel-blue); color: var(--pastel-blue-text); }
-        .badge-ocio { background: var(--pastel-yellow); color: var(--pastel-yellow-text); }
-        .badge-otros { background: var(--pastel-purple); color: var(--pastel-purple-text); }
-
-        /* Grid de Distribución (4 Bloques) */
-        .dist-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .dist-card { border-top: 4px solid #ccc; }
-        .dist-card.gastos { border-color: #ff9999; background: #fffcfc; }
-        .dist-card.ahorro { border-color: #99ccff; background: #fcfdff; }
-        .dist-card.ocio { border-color: #ffe066; background: #fffffc; }
-        .dist-card.otros { border-color: #cc99ff; background: #fdfcfd; }
-
-        .form-dist-single {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        /* Listas */
-        .record-list {
-            list-style: none;
-            max-height: 220px;
-            overflow-y: auto;
-        }
-
-        .record-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 10px;
-            border-bottom: 1px solid #eee;
-            background: #ffffff;
-            margin-bottom: 6px;
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-
-        .record-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .record-header-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .bank-tag {
-            font-size: 10px;
-            background: #e9ecef;
-            color: #495057;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        .transfer-check {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            color: #555;
-            cursor: pointer;
-        }
-
-        .delete-btn {
-            background: #ffb3b3;
-            color: #900;
-            padding: 4px 8px;
-            font-size: 11px;
-            border-radius: 4px;
-            border: none;
-            cursor: pointer;
-        }
-        .delete-btn:hover { background: #ff8080; }
-
-        .alert-box {
-            display: none;
-            background: var(--pastel-red);
-            color: var(--pastel-red-text);
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-weight: 600;
-            font-size: 14px;
-        }
+    /* Fase 2: cabecera y asignaciones */
+    .header{width:calc(100% - 48px);max-width:1400px;margin:18px auto 0;padding:16px 20px;border-radius:var(--radius)}
+    .allocation-panel{display:grid;gap:15px;min-width:0}
+    .allocation-control-card{padding:0;overflow:hidden}
+    .allocation-filters:last-child{border-bottom:0}
+    .allocation-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .allocation-tools h2{font-size:19px;letter-spacing:-.3px}.allocation-tools .btn-action{flex:none}
+    .allocation-filters{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:12px 19px;border-bottom:1px solid var(--line);background:#fafbfd}
+    .allocation-filters select{width:auto;min-width:145px;max-width:100%;height:38px;font-size:12px}
+    .allocation-filters .filter-label{font-size:12px;font-weight:650;color:var(--muted)}
+    .allocation-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+    .allocation-table th,.allocation-table td{padding:12px 19px;text-align:left;overflow-wrap:anywhere;vertical-align:middle}
+    .allocation-table thead th{background:white;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.045em;font-weight:650;border-bottom:1px solid var(--line)}
+    .allocation-table .money-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+    .allocation-table .assignment-row td{border-bottom:1px solid #edf1f6}
+    .assignment-row:hover{background:#f9fbfe}
+    .assignment-row .destination{font-weight:650}
+    .assignment-cards{display:grid;gap:18px;min-width:0}
+    .category-card{--category-accent:#64748b;--category-bg:#edf1f6;--category-ink:#34465e;--category-border:#d2dbe6;min-width:0;background:#fff;border:1px solid var(--category-border);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 8px rgba(20,35,60,.055)}
+    .category-card[data-category="Ahorro"]{--category-accent:#2563eb;--category-bg:#eaf1ff;--category-ink:#1747a3;--category-border:#cadbfc}
+    .category-card[data-category="Ocio"]{--category-accent:#d68b1a;--category-bg:#fff4da;--category-ink:#85500f;--category-border:#f1d8a3}
+    .category-card[data-category="Otros"]{--category-accent:#8b5cc7;--category-bg:#f3ecfd;--category-ink:#65409b;--category-border:#decef3}
+    .category-card-heading{margin:0;border-left:5px solid var(--category-accent);background:var(--category-bg)}
+    .group-toggle{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;color:var(--category-ink);font:inherit;text-align:left;padding:17px 21px;min-height:77px}
+    .group-toggle:hover{filter:brightness(.98)}
+    .group-title-wrap{min-width:0;display:grid;gap:3px;flex:1}
+    .group-title{font-size:22px;font-weight:720;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}
+    .group-toggle .group-count{font-size:12px;font-weight:500;line-height:1.3;color:var(--category-ink);opacity:.85}
+    .group-total-wrap{display:grid;gap:3px;text-align:right;flex:none}
+    .group-subtotal-label{font-size:11px;font-weight:550;line-height:1.3;color:var(--category-ink)}
+    .group-total{font-size:24px;font-weight:750;line-height:1.2;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--category-ink)}
+    .group-toggle .chevron{display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid var(--category-border);border-radius:7px;background:#ffffffa8;color:var(--category-ink);font-size:20px;line-height:1}
+    .category-card .allocation-table{border-top:1px solid var(--category-border)}
+    .category-card .assignment-row:last-child td{border-bottom:0}
+    .assignment-status{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:5px 8px;background:#fff3e1;color:#935305;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+    .assignment-status.done{background:#e8f7ef;color:#08734e}
+    .assignment-status input{margin:0;accent-color:var(--success);cursor:pointer}
+    .row-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+    .edit-btn,.remove-btn{border:1px solid #dce4ef;background:white;border-radius:7px;min-height:32px;padding:6px 10px;font-size:12px;font-weight:600;color:#32548c}
+    .edit-btn:hover{background:#eef4ff;border-color:#c5d7fb}.remove-btn{color:#7b899d;padding:4px 10px;font-size:17px;line-height:1}.remove-btn:hover{color:var(--danger);background:#fff1f2;border-color:#ffd5dc}
+    .allocation-table .empty-row td{padding:12px 19px;color:var(--muted);font-size:12px}
+    .allocation-footer{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 19px;color:var(--muted);font-size:13px}
+    .allocation-footer strong{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+    #allocationForm[hidden],#newAssignmentHost[hidden]{display:none}
+    .allocation-form{padding:16px 19px;background:#f0f5ff;border-bottom:1px solid #d4e0fa}
+    .allocation-form h3{margin:0 0 12px;font-size:15px}
+    .assignment-fields{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:12px;align-items:end}
+    .assignment-form-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .assignment-available{font-size:12px;color:#425b83}.assignment-available strong{font-size:14px;font-variant-numeric:tabular-nums}
+    .assignment-form-buttons{display:flex;gap:8px;align-items:center}
+    .form-error{color:var(--danger);font-size:12px;font-weight:600;margin-top:8px}
+    .form-note{font-size:12px;color:var(--warning);margin-top:8px}
+    .allocation-table .editing-row td{padding:0;white-space:normal}
+    .allocation-table .editing-row .allocation-form{border-bottom:1px solid #d4e0fa}
+    button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+    @media(max-width:760px){.header{width:calc(100% - 28px);margin-top:12px;padding:14px 13px}}
+    @media(max-width:1000px){
+      .allocation-tools,.allocation-filters,.allocation-footer,.allocation-form{padding-left:14px;padding-right:14px}
+      .assignment-fields{grid-template-columns:1fr 1fr}
+      .allocation-table,.allocation-table tbody,.allocation-table tr{display:block;width:100%}
+      .allocation-table thead{display:none}
+      .group-toggle{padding:15px 14px;gap:10px;min-height:71px}
+      .group-title{font-size:20px}.group-total{font-size:21px}
+      .category-card .assignment-row:last-child{border-bottom:0}
+      .allocation-table .assignment-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:11px 14px;gap:6px 10px;border-bottom:1px solid #edf1f6}
+      .allocation-table .assignment-row td{display:block;padding:0;border:0;min-width:0}
+      .allocation-table .assignment-row .destination{grid-column:1;grid-row:1}
+      .allocation-table .assignment-row .bank-cell{grid-column:1;grid-row:2;color:var(--muted)}
+      .allocation-table .assignment-row .money-col{grid-column:2;grid-row:1;font-size:14px;font-weight:700}
+      .allocation-table .assignment-row .status-cell{grid-column:1;grid-row:3}
+      .allocation-table .assignment-row .action-cell{grid-column:2;grid-row:2 / span 2;align-self:center}
+      .allocation-table .editing-row td,.allocation-table .empty-row td{display:block;width:100%}
+      .allocation-filters select{flex:1;min-width:120px}
+      .group-toggle .group-count{font-size:11px}
+    }
+    @media(max-width:420px){.assignment-fields{grid-template-columns:1fr}.allocation-tools h2{font-size:16px}.allocation-tools .btn-action{padding:9px 10px;font-size:12px}.assignment-form-buttons{width:100%}.assignment-form-buttons button{flex:1}.allocation-filters .filter-label{width:100%}.allocation-filters select{width:100%;flex-basis:100%}}
+    @media(max-width:470px){
+      .assignment-cards{gap:13px}.allocation-panel{gap:12px}
+      .group-toggle{padding:14px 11px;gap:8px;min-height:70px}
+      .group-title{font-size:18px}.group-total{font-size:19px}
+      .group-toggle .chevron{width:24px;height:24px;font-size:17px}
+      .group-subtotal-label{font-size:10px}.group-toggle .group-count{font-size:10px}
+      .allocation-footer{flex-wrap:wrap}
+    }
+    .allocation-tool-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .batch-dialog{width:min(920px,calc(100% - 28px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:16px;background:white;color:var(--ink);box-shadow:0 20px 70px #17243a40;overflow:auto}
+    .batch-dialog::backdrop{background:#17243a70}
+    .batch-dialog [hidden]{display:none!important}
+    .batch-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 22px;border-bottom:1px solid var(--line)}
+    .batch-header h2{font-size:21px;letter-spacing:-.4px}
+    .batch-close{border:1px solid var(--line);background:#fff;font-size:23px;border-radius:8px;width:35px;height:35px;line-height:1;color:#64748b}
+    .batch-body{padding:18px 22px;display:grid;gap:14px}
+    .batch-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .batch-tools .btn-action{min-height:36px;font-size:12px;padding:8px 11px}
+    .batch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .batch-stat{background:#f4f7fc;border:1px solid #e0e7f2;border-radius:9px;padding:12px;min-width:0}
+    .batch-stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+    .batch-stat strong{font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .batch-info{color:var(--muted);font-size:12px}
+    .batch-message{padding:10px 12px;background:#fff2f3;border:1px solid #f1c5cb;color:var(--danger);border-radius:8px;font-size:13px;font-weight:600}
+    .batch-message.success{background:#e8f7ef;border-color:#c4e7d5;color:var(--success)}
+    .batch-list{display:grid;gap:8px;max-height:360px;overflow:auto;padding-right:2px}
+    .batch-row{display:grid;grid-template-columns:25px minmax(0,1.25fr) minmax(105px,.7fr) auto;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px}
+    .batch-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);cursor:pointer}
+    .batch-row .batch-destination{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+    .batch-row .batch-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:3px}
+    .batch-row .batch-amount{height:36px!important;text-align:right;font-variant-numeric:tabular-nums}
+    .batch-row .batch-duplicate{color:var(--warning);font-size:11px;font-weight:600}
+    .batch-row.is-duplicate{background:#fafbfd}
+    .batch-actions{display:flex;gap:5px;align-items:center}
+    .batch-empty{border:1px dashed #cbd5e1;border-radius:9px;color:var(--muted);text-align:center;padding:24px 12px;font-size:13px}
+    .batch-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding:16px 22px;background:#fff}
+    .batch-footer .batch-selection{color:var(--muted);font-size:12px}
+    .batch-buttons{display:flex;gap:8px}
+    .habit-form{background:#f0f5ff;border:1px solid #d4e0fa;border-radius:10px;padding:13px;display:grid;gap:11px}
+    .habit-form h3{font-size:15px}
+    .habit-form .assignment-fields{grid-template-columns:1fr 1.4fr 1fr 1fr}
+    .habit-form .batch-buttons{display:flex;justify-content:flex-end;gap:8px}
+    @media(max-width:700px){.allocation-tool-actions{width:100%}.allocation-tool-actions .btn-action{flex:1;min-width:120px}.batch-header,.batch-body,.batch-footer{padding-left:14px;padding-right:14px}.batch-stat{padding:9px}.batch-stat strong{font-size:15px}.batch-stat span{font-size:10px}.batch-row{grid-template-columns:22px minmax(0,1fr) minmax(85px,.65fr);gap:7px}.batch-actions{grid-column:2/-1;justify-content:flex-end}.habit-form .assignment-fields{grid-template-columns:1fr 1fr}.batch-footer .batch-buttons{flex:1}.batch-footer .batch-buttons button{flex:1}}
+    @media(max-width:400px){.habit-form .assignment-fields{grid-template-columns:1fr}.batch-stat strong{font-size:13px}.batch-header h2{font-size:18px}}
     </style>
 </head>
 <body>
@@ -371,8 +235,12 @@
 <!-- PANTALLA DE LOGIN -->
 <div id="loginContainer">
     <div class="login-card">
-        <h2>Acceso a Presupuestos</h2>
+        <div class="login-brand"><span class="brand-mark" aria-hidden="true">€</span><strong>Gestor de Presupuesto</strong></div>
+        <h2>Iniciar sesión</h2>
+        <p>Accede a tu presupuesto mensual.</p>
+        <label for="emailInput">Correo electrónico</label>
         <input type="email" id="emailInput" placeholder="Correo electrónico">
+        <label for="passwordInput">Contraseña</label>
         <input type="password" id="passwordInput" placeholder="Contraseña">
         
         <div class="login-buttons">
@@ -385,19 +253,17 @@
 
 <!-- APLICACIÓN PRINCIPAL -->
 <div id="appContainer">
-    <div class="header">
-        <div>
-            <h2>Gestor de Presupuesto</h2>
-            <div class="user-info">
-                <span id="userEmailDisplay"></span>
-                <button class="btn-action btn-logout" onclick="window.cerrarSesion()">Cerrar Sesión</button>
-            </div>
-        </div>
-        
+    <header class="header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">€</span><div><h1>Gestor de Presupuesto</h1><p class="brand-label">Presupuesto personal</p></div></div>
+        <div class="user-info"><span id="userEmailDisplay"></span><button class="btn-action btn-logout" onclick="window.cerrarSesion()">Cerrar sesión</button></div>
+    </header>
+    <main class="workspace">
+      <div class="toolbar">
+        <div class="section-title"><h2>Presupuesto mensual</h2><p id="periodLabel">Resumen del mes</p></div>
         <div class="controls">
             <!-- Selector Personalizado -->
             <div class="date-selector">
-                <button onclick="window.cambiarMes(-1)" title="Mes anterior">◄</button>
+                <button onclick="window.cambiarMes(-1)" title="Mes anterior">‹</button>
                 <select id="selMes" onchange="window.actualizarFechaData()">
                     <option value="01">Enero</option>
                     <option value="02">Febrero</option>
@@ -413,151 +279,130 @@
                     <option value="12">Diciembre</option>
                 </select>
                 <select id="selAno" onchange="window.actualizarFechaData()"></select>
-                <button onclick="window.cambiarMes(1)" title="Mes siguiente">►</button>
+                <button onclick="window.cambiarMes(1)" title="Mes siguiente">›</button>
             </div>
 
-            <button class="btn-action btn-export" onclick="window.exportJSON()">Exportar .json</button>
+            <button class="btn-action btn-export" onclick="window.exportJSON()">Exportar JSON</button>
             <input type="file" id="importFile" accept=".json" style="display: none;" onchange="window.importJSON(event)">
-            <button class="btn-action btn-import" onclick="document.getElementById('importFile').click()">Importar .json</button>
+            <button class="btn-action btn-import" onclick="document.getElementById('importFile').click()">Importar JSON</button>
         </div>
     </div>
 
     <!-- Alerta -->
-    <div id="alertBox" class="alert-box">
+    <div id="alertBox" class="alert-box" role="status" aria-live="polite">
         ⚠️ La cantidad que intentas asignar supera el presupuesto de ingresos restante.
     </div>
 
-    <!-- Grid Superior -->
+    <section class="metrics" aria-label="Resumen económico">
+      <article class="metric"><span class="metric-label">Ingresos del mes</span><strong id="totIngresos">0,00 €</strong><small id="incomeCount">0 ingresos</small></article>
+      <article class="metric"><span class="metric-label">Total asignado</span><strong id="totDistribuido">0,00 €</strong><small id="allocationCount">0 asignaciones</small></article>
+      <article class="metric highlight"><span class="metric-label">Disponible por asignar</span><strong id="totRestante">0,00 €</strong><small id="remainingNote">Del ingreso mensual</small></article>
+      <article class="metric pending"><span class="metric-label">Pendiente de transferir</span><strong id="totPendiente">0,00 €</strong><small id="transferNote">0,00 € transferidos</small></article>
+    </section>
     <div class="top-grid">
-        <div class="card">
-            <h3>1. Registrar Ingresos</h3>
-            <div class="form-ingresos">
-                <input type="text" id="descIngreso" placeholder="Especificar / Inmueble / Detalle">
-                <div class="form-ingresos-row">
-                    <select id="tipoIngreso">
-                        <option value="Sueldo">Sueldo</option>
-                        <option value="Alquiler">Alquiler Inmuebles</option>
-                        <option value="Otros">Otros</option>
-                    </select>
-                    <input type="text" inputmode="decimal" id="cantIngreso" placeholder="Importe (€)" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                    <button class="btn-action" onclick="window.addIngreso()">Añadir</button>
-                </div>
-            </div>
-            <ul class="record-list" id="listaIngresos" style="margin-top: 15px;"></ul>
+      <section class="card">
+        <div class="summary-head"><h3>Distribución de los ingresos</h3><strong id="allocationPct">0 % asignado</strong></div>
+        <div class="allocation-bar" id="allocationBar" role="img" aria-label="Sin ingresos asignados">
+          <span id="barGastos" style="background:var(--gastos)"></span><span id="barAhorro" style="background:var(--ahorro)"></span><span id="barOcio" style="background:var(--ocio)"></span><span id="barOtros" style="background:var(--otros)"></span>
         </div>
-
-        <div class="card">
-            <h3>2. Resumen y Porcentajes</h3>
-            <div class="summary-item" style="gap: 10px; margin-bottom: 15px;">
-                <span>Saldo cuenta día 15:</span>
-                <div style="display: flex; gap: 5px; max-width: 180px; align-items: center;">
-                    <input type="text" inputmode="decimal" id="saldoDia1" placeholder="0,00 €" style="text-align: right;" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                    <button class="btn-action" id="btnGuardarSaldo" onclick="window.guardarSaldoDia1()" title="Guardar / Editar saldo" style="padding: 10px 12px;">💾</button>
-                </div>
-            </div>
-            <div class="summary-item">Total Ingresos: <strong id="totIngresos">0,00 €</strong></div>
-            <div class="summary-item">Total Distribuido: <strong id="totDistribuido">0,00 €</strong></div>
-            <div class="summary-item">Disponible por Asignar: <strong id="totRestante" style="color: #2b8a3e;">0,00 €</strong></div>
-            <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <div class="summary-item"><span class="badge badge-gasto">Gastos</span> <span id="pctGastos">0%</span></div>
-                <div class="summary-item"><span class="badge badge-ahorro">Ahorro</span> <span id="pctAhorro">0%</span></div>
-                <div class="summary-item"><span class="badge badge-ocio">Ocio</span> <span id="pctOcio">0%</span></div>
-                <div class="summary-item"><span class="badge badge-otros">Otros</span> <span id="pctOtros">0%</span></div>
-            </div>
+        <div class="category-summary">
+          <div class="summary-item"><span class="category-name"><i class="dot" style="background:var(--gastos)"></i>Gastos corrientes</span><span class="summary-value"><span id="sumGastos">0,00 €</span><small id="pctGastos">0%</small></span></div>
+          <div class="summary-item"><span class="category-name"><i class="dot" style="background:var(--ahorro)"></i>Ahorro</span><span class="summary-value"><span id="sumAhorro">0,00 €</span><small id="pctAhorro">0%</small></span></div>
+          <div class="summary-item"><span class="category-name"><i class="dot" style="background:var(--ocio)"></i>Ocio</span><span class="summary-value"><span id="sumOcio">0,00 €</span><small id="pctOcio">0%</small></span></div>
+          <div class="summary-item"><span class="category-name"><i class="dot" style="background:var(--otros)"></i>Otros</span><span class="summary-value"><span id="sumOtros">0,00 €</span><small id="pctOtros">0%</small></span></div>
         </div>
+        <div class="balance-line"><label for="saldoDia1">Saldo de cuenta a día 15</label><div class="balance-input"><input type="text" inputmode="decimal" id="saldoDia1" placeholder="0,00 €" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)"><button class="btn-action btn-secondary" id="btnGuardarSaldo" onclick="window.guardarSaldoDia1()">Guardar</button></div></div>
+      </section>
+      <section class="card">
+        <h3>Ingresos</h3>
+        <div class="form-ingresos">
+          <div><label class="field-label" for="descIngreso">Concepto</label><input type="text" id="descIngreso" placeholder="Inmueble, nómina, detalle…"></div>
+          <div class="form-ingresos-row">
+            <div><label class="field-label" for="tipoIngreso">Tipo de ingreso</label><select id="tipoIngreso"><option value="Sueldo">Sueldo</option><option value="Alquiler">Alquiler Inmuebles</option><option value="Otros">Otros</option></select></div>
+            <div><label class="field-label" for="cantIngreso">Importe (€)</label><input type="text" inputmode="decimal" id="cantIngreso" placeholder="0,00" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)"></div>
+            <button class="btn-action" onclick="window.addIngreso()">+ Añadir</button>
+          </div>
+        </div>
+        <ul class="record-list" id="listaIngresos" style="margin-top:10px"></ul>
+      </section>
     </div>
 
-    <!-- Grid de Distribución -->
-    <h3 style="margin-bottom: 15px; color: #444;">3. Distribución de Ingresos por Categoría</h3>
-    <div class="dist-grid">
-        
-        <div class="card dist-card gastos">
-            <h3><span class="badge badge-gasto">Gastos Corrientes</span></h3>
-            <div class="form-dist-single">
-                <input type="text" id="destGastos" placeholder="Destino / Concepto">
-                <select id="bancoGastos">
-                    <option value="BBVA">BBVA</option>
-                    <option value="Sabadell">Sabadell</option>
-                    <option value="N26">N26</option>
-                    <option value="Revolut">Revolut</option>
-                    <option value="Unicaja">Unicaja</option>
-                    <option value="Trade Republic">Trade Republic</option>
-                    <option value="Indexa Capital">Indexa Capital</option>
-                    <option value="MyInvestor">MyInvestor</option>
-                    <option value="Otros">Otros</option>
-                </select>
-                <input type="text" inputmode="decimal" id="cantGastos" placeholder="Importe (€)" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                <button class="btn-action" onclick="window.addDistribucion('Gastos', 'destGastos', 'bancoGastos', 'cantGastos')">Asignar</button>
-            </div>
-            <ul class="record-list" id="listaGastos"></ul>
+    <section class="allocation-panel" aria-label="Asignaciones mensuales">
+      <div class="card allocation-control-card">
+      <div class="allocation-tools">
+        <h2>Distribución de ingresos</h2>
+        <div class="allocation-tool-actions">
+          <button type="button" class="btn-action btn-secondary" id="habitButton">Destinos habituales</button>
+          <button type="button" class="btn-action btn-secondary" id="copyPreviousButton">Copiar mes anterior</button>
+          <button type="button" class="btn-action" id="newAssignmentButton">+ Nueva asignación</button>
         </div>
-
-        <div class="card dist-card ahorro">
-            <h3><span class="badge badge-ahorro">Ahorro</span></h3>
-            <div class="form-dist-single">
-                <input type="text" id="destAhorro" placeholder="Destino / Concepto">
-                <select id="bancoAhorro">
-                    <option value="BBVA">BBVA</option>
-                    <option value="Sabadell">Sabadell</option>
-                    <option value="N26">N26</option>
-                    <option value="Revolut">Revolut</option>
-                    <option value="Unicaja">Unicaja</option>
-                    <option value="Trade Republic">Trade Republic</option>
-                    <option value="Indexa Capital">Indexa Capital</option>
-                    <option value="MyInvestor">MyInvestor</option>
-                    <option value="Otros">Otros</option>
-                </select>
-                <input type="text" inputmode="decimal" id="cantAhorro" placeholder="Importe (€)" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                <button class="btn-action" onclick="window.addDistribucion('Ahorro', 'destAhorro', 'bancoAhorro', 'cantAhorro')">Asignar</button>
-            </div>
-            <ul class="record-list" id="listaAhorro"></ul>
-        </div>
-
-        <div class="card dist-card ocio">
-            <h3><span class="badge badge-ocio">Ocio</span></h3>
-            <div class="form-dist-single">
-                <input type="text" id="destOcio" placeholder="Destino / Concepto">
-                <select id="bancoOcio">
-                    <option value="BBVA">BBVA</option>
-                    <option value="Sabadell">Sabadell</option>
-                    <option value="N26">N26</option>
-                    <option value="Revolut">Revolut</option>
-                    <option value="Unicaja">Unicaja</option>
-                    <option value="Trade Republic">Trade Republic</option>
-                    <option value="Indexa Capital">Indexa Capital</option>
-                    <option value="MyInvestor">MyInvestor</option>
-                    <option value="Otros">Otros</option>
-                </select>
-                <input type="text" inputmode="decimal" id="cantOcio" placeholder="Importe (€)" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                <button class="btn-action" onclick="window.addDistribucion('Ocio', 'destOcio', 'bancoOcio', 'cantOcio')">Asignar</button>
-            </div>
-            <ul class="record-list" id="listaOcio"></ul>
-        </div>
-
-        <div class="card dist-card otros">
-            <h3><span class="badge badge-otros">Otros</span></h3>
-            <div class="form-dist-single">
-                <input type="text" id="destOtros" placeholder="Destino / Concepto">
-                <select id="bancoOtros">
-                    <option value="BBVA">BBVA</option>
-                    <option value="Sabadell">Sabadell</option>
-                    <option value="N26">N26</option>
-                    <option value="Revolut">Revolut</option>
-                    <option value="Unicaja">Unicaja</option>
-                    <option value="Trade Republic">Trade Republic</option>
-                    <option value="Indexa Capital">Indexa Capital</option>
-                    <option value="MyInvestor">MyInvestor</option>
-                    <option value="Otros">Otros</option>
-                </select>
-                <input type="text" inputmode="decimal" id="cantOtros" placeholder="Importe (€)" onblur="window.formatearEntradaMonto(this)" onfocus="window.desformatearEntradaMonto(this)">
-                <button class="btn-action" onclick="window.addDistribucion('Otros', 'destOtros', 'bancoOtros', 'cantOtros')">Asignar</button>
-            </div>
-            <ul class="record-list" id="listaOtros"></ul>
-        </div>
-
-    </div>
+      </div>
+      <div id="newAssignmentHost" hidden>
+        <form class="allocation-form" id="allocationForm" hidden>
+          <h3 id="assignmentFormTitle">Nueva asignación</h3>
+          <div class="assignment-fields">
+            <div><label class="field-label" for="assignmentCategory">Categoría</label><select id="assignmentCategory" required><option value="Gastos">Gastos corrientes</option><option value="Ahorro">Ahorro</option><option value="Ocio">Ocio</option><option value="Otros">Otros</option></select></div>
+            <div><label class="field-label" for="assignmentDestination">Destino / concepto</label><input id="assignmentDestination" type="text" placeholder="Concepto" required></div>
+            <div><label class="field-label" for="assignmentBank">Entidad bancaria</label><select id="assignmentBank" required><option>BBVA</option><option>Sabadell</option><option>N26</option><option>Revolut</option><option>Unicaja</option><option>Trade Republic</option><option>Indexa Capital</option><option>MyInvestor</option><option>Otros</option></select></div>
+            <div><label class="field-label" for="assignmentAmount">Importe (€)</label><input id="assignmentAmount" type="text" inputmode="decimal" placeholder="0,00" required></div>
+          </div>
+          <div class="assignment-form-end">
+            <div class="assignment-available">Disponible después de guardar: <strong id="assignmentRemaining">0,00 €</strong></div>
+            <div class="assignment-form-buttons"><button type="button" class="btn-action btn-secondary" id="cancelAssignment">Cancelar</button><button type="submit" class="btn-action" id="saveAssignment">Guardar asignación</button></div>
+          </div>
+          <div id="assignmentNote" class="form-note" hidden></div>
+          <div id="assignmentError" class="form-error" role="alert" hidden></div>
+        </form>
+      </div>
+      <div class="allocation-filters">
+        <label class="filter-label" for="assignmentFilterCategory">Mostrar</label>
+        <select id="assignmentFilterCategory" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option><option value="Gastos">Gastos corrientes</option><option value="Ahorro">Ahorro</option><option value="Ocio">Ocio</option><option value="Otros">Otros</option></select>
+        <select id="assignmentFilterStatus" aria-label="Filtrar por estado"><option value="all">Todos los estados</option><option value="pending">Pendientes</option><option value="done">Transferidos</option></select>
+        <label class="filter-label" for="assignmentSort">Ordenar</label>
+        <select id="assignmentSort"><option value="default">Orden de registro</option><option value="destino">Destino A–Z</option><option value="banco">Banco A–Z</option><option value="amountDesc">Mayor importe</option><option value="amountAsc">Menor importe</option></select>
+      </div>
+      </div>
+      <div id="assignmentRows" class="assignment-cards"></div>
+      <div class="allocation-footer"><span id="assignmentResultCount">0 asignaciones</span><span>Total mostrado: <strong id="assignmentShownTotal">0,00 €</strong></span></div>
+    </section>
+</main>
 </div>
+
+<dialog id="batchDialog" class="batch-dialog" aria-labelledby="batchTitle">
+  <div class="batch-header"><h2 id="batchTitle">Destinos habituales</h2><button class="batch-close" id="batchClose" type="button" aria-label="Cerrar">×</button></div>
+  <div class="batch-body">
+    <div id="habitTools" class="batch-tools" hidden>
+      <button type="button" class="btn-action btn-secondary" id="habitNew">+ Nuevo destino habitual</button>
+      <button type="button" class="btn-action btn-secondary" id="habitFromMonth">Guardar destinos de este mes</button>
+    </div>
+    <form id="habitForm" class="habit-form" hidden>
+      <h3 id="habitFormTitle">Nuevo destino habitual</h3>
+      <div class="assignment-fields">
+        <div><label class="field-label" for="habitCategory">Categoría</label><select id="habitCategory" required><option value="Gastos">Gastos corrientes</option><option value="Ahorro">Ahorro</option><option value="Ocio">Ocio</option><option value="Otros">Otros</option></select></div>
+        <div><label class="field-label" for="habitDestination">Destino / concepto</label><input id="habitDestination" type="text" required></div>
+        <div><label class="field-label" for="habitBank">Entidad bancaria</label><select id="habitBank" required><option>BBVA</option><option>Sabadell</option><option>N26</option><option>Revolut</option><option>Unicaja</option><option>Trade Republic</option><option>Indexa Capital</option><option>MyInvestor</option><option>Otros</option></select></div>
+        <div><label class="field-label" for="habitAmount">Importe habitual (€)</label><input id="habitAmount" type="text" inputmode="decimal" required></div>
+      </div>
+      <div class="batch-buttons"><button type="button" class="btn-action btn-secondary" id="habitCancel">Cancelar</button><button type="submit" class="btn-action" id="habitSave">Guardar destino</button></div>
+    </form>
+    <div id="batchInfo" class="batch-info"></div>
+    <div id="batchMessage" class="batch-message" role="status" hidden></div>
+    <div class="batch-summary">
+      <div class="batch-stat"><span>Disponible del mes</span><strong id="batchAvailable">0,00 €</strong></div>
+      <div class="batch-stat"><span>Seleccionado</span><strong id="batchSelectedTotal">0,00 €</strong></div>
+      <div class="batch-stat"><span>Disponible después</span><strong id="batchAfter">0,00 €</strong></div>
+    </div>
+    <div class="batch-tools">
+      <button type="button" class="btn-action btn-secondary" id="batchSelectAll">Seleccionar todos</button>
+      <button type="button" class="btn-action btn-secondary" id="batchSelectNone">Deseleccionar todos</button>
+    </div>
+    <div class="batch-list" id="batchList"></div>
+  </div>
+  <div class="batch-footer">
+    <span class="batch-selection" id="batchSelectionCount">0 destinos seleccionados</span>
+    <div class="batch-buttons"><button type="button" class="btn-action btn-secondary" id="batchCancel">Cerrar</button><button type="button" class="btn-action" id="batchApply">Añadir seleccionados</button></div>
+  </div>
+</dialog>
 
 <!-- LÓGICA DE FIREBASE Y APLICACIÓN -->
 <script type="module">
@@ -580,6 +425,9 @@
     const db = getDatabase(app);
     
     let currentUser = null;
+    let loadGeneration = 0;
+    let dataReady = false;
+    const byId = id => document.getElementById(id);
     let appData = {
         mes: '',
         saldoDia1: 0,
@@ -589,35 +437,17 @@
 
     // --- FORMATEO INTELIGENTE (PUNTO DEL NUMÉRICO COMO DECIMAL / PUNTOS MILES, COMA DECIMAL) ---
     function parseAmount(val) {
-        if (!val) return 0;
-        let clean = String(val).replace(/€/g, '').trim();
-        
-        // Si contiene tanto puntos como comas (ej. 12.345,25)
-        if (clean.includes('.') && clean.includes(',')) {
-            clean = clean.replace(/\./g, '').replace(',', '.');
-        } 
-        // Si solo contiene puntos (ej. ingresado con el teclado numérico "12345.25" o "12.25")
-        else if (clean.includes('.') && !clean.includes(',')) {
-            // Evaluamos si el punto actúa como separador de miles tradicional o decimal del numérico.
-            // Si hay más de un punto, o si el punto está seguido de exactamente 3 dígitos al final sin más decimales (ej 12.345), 
-            // tratamos el punto como miles. Si es estilo numérico (ej 12345.25 o 12.25), lo tratamos como decimal.
-            let parts = clean.split('.');
-            if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && !parts[0].length <= 2)) {
-                // Posible formato de miles con puntos
-                clean = clean.replace(/\./g, '');
-            } else {
-                // Tratamos el punto del teclado numérico como decimal
-                clean = clean.replace('.', '.');
-            }
-        } 
-        // Si solo contiene comas (ej. formato español escrito a mano "12345,25")
-        else if (clean.includes(',') && !clean.includes('.')) {
-            clean = clean.replace(',', '.');
-        }
-
-        let num = parseFloat(clean);
-        return isNaN(num) ? 0 : num;
+        const raw = String(val ?? '').trim().replace(/€$/,'').trim().replace(/[\s ]/g,'');
+        if (!raw) return 0;
+        let normalized;
+        if (/^-?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(raw)) normalized = raw.replace(/\./g,'').replace(',','.');
+        else if (/^-?\d+(?:[,.]\d{1,2})?$/.test(raw)) normalized = raw.replace(',','.');
+        else return NaN;
+        const n = Number(normalized);
+        return Number.isFinite(n) && Number.isSafeInteger(Math.round(n*100)) ? Math.round(n*100)/100 : NaN;
     }
+    const cents = n => Math.round(Number(n)*100);
+    const totalCents = items => items.reduce((sum,item) => sum + cents(item.cantidad),0);
 
     function formatMoney(amount) {
         let num = Number(amount) || 0;
@@ -631,7 +461,7 @@
         let val = parseAmount(el.value);
         if (val > 0) {
             el.value = formatMoney(val);
-        } else {
+        } else if (val === 0) {
             el.value = '';
         }
     };
@@ -641,7 +471,7 @@
         if (val > 0) {
             let fixed = val.toFixed(2);
             el.value = fixed.replace('.', ',');
-        } else {
+        } else if (val === 0) {
             el.value = '';
         }
     };
@@ -669,24 +499,6 @@
         errorDiv.style.display = 'block';
     }
 
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            currentUser = user;
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('appContainer').style.display = 'block';
-            document.getElementById('userEmailDisplay').innerText = user.email;
-            
-            if (!appData.mes) inicializarSelectorFechas();
-            else cargarDatosFirebase();
-        } else {
-            currentUser = null;
-            document.getElementById('loginContainer').style.display = 'flex';
-            document.getElementById('appContainer').style.display = 'none';
-            document.getElementById('loginError').style.display = 'none';
-            document.getElementById('passwordInput').value = '';
-        }
-    });
-
     async function guardarDatosFirebase() {
         if (!currentUser || !appData.mes) return;
         const dbRef = ref(db, `usuarios/${currentUser.uid}/presupuestos/${appData.mes}`);
@@ -698,26 +510,36 @@
         }
     }
 
+    function setDataReady(ready) {
+        dataReady = ready;
+        document.querySelectorAll('.metrics,.top-grid,.allocation-panel').forEach(el => {el.inert = !ready;});
+        document.querySelectorAll('.btn-export,.btn-import').forEach(el => {el.disabled = !ready;});
+    }
+
     async function cargarDatosFirebase() {
         if (!currentUser || !appData.mes) return;
-        const dbRef = ref(db, `usuarios/${currentUser.uid}/presupuestos/${appData.mes}`);
-        
+        const month = appData.mes, uid = currentUser.uid, generation = ++loadGeneration;
+        closeAssignmentForm();
+        closeBatch(true);
+        setDataReady(false);
+        appData = {mes:month,saldoDia1:0,ingresos:[],distribuciones:[]};
+        updateUI();
+        const dbRef = ref(db, `usuarios/${uid}/presupuestos/${month}`);
         try {
             const snapshot = await get(dbRef);
+            if (generation !== loadGeneration || currentUser?.uid !== uid || appData.mes !== month) return;
             if (snapshot.exists()) {
                 const data = snapshot.val();
-                appData.mes = data.mes;
-                appData.saldoDia1 = data.saldoDia1 || 0;
-                appData.ingresos = data.ingresos || [];
-                appData.distribuciones = data.distribuciones || [];
-            } else {
-                appData.saldoDia1 = 0;
-                appData.ingresos = [];
-                appData.distribuciones = [];
+                appData = {...data,mes:month,saldoDia1:data.saldoDia1 || 0,
+                    ingresos:Array.isArray(data.ingresos)?data.ingresos: Object.values(data.ingresos || {}).filter(Boolean),
+                    distribuciones:Array.isArray(data.distribuciones)?data.distribuciones: Object.values(data.distribuciones || {}).filter(Boolean)};
             }
+            setDataReady(true);
             updateUI();
         } catch (error) {
+            if (generation !== loadGeneration) return;
             console.error("Error leyendo de Firebase:", error);
+            showAlert("No se pudieron cargar los datos. Cambia de mes para volver a intentarlo.");
         }
     }
 
@@ -760,7 +582,12 @@
     window.actualizarFechaData = () => {
         let m = document.getElementById('selMes').value;
         let y = document.getElementById('selAno').value;
-        appData.mes = `${y}-${m}`;
+        const target = `${y}-${m}`;
+        if (assignmentOpen && target !== appData.mes && !confirm('¿Cambiar de mes y descartar los cambios sin guardar?')) {
+            syncSelectsConJSON(appData.mes);
+            return;
+        }
+        appData.mes = target;
         if(currentUser) cargarDatosFirebase();
     };
 
@@ -776,13 +603,17 @@
     function showAlert(msg) {
         const box = document.getElementById('alertBox');
         box.innerText = msg;
+        box.classList.toggle("success", msg.startsWith("✅"));
         box.style.display = 'block';
         setTimeout(() => { box.style.display = 'none'; }, 4000);
     }
 
     window.guardarSaldoDia1 = () => {
+        if (!dataReady) return;
         const val = document.getElementById('saldoDia1').value;
-        appData.saldoDia1 = parseAmount(val);
+        const parsed = parseAmount(val);
+        if (!Number.isFinite(parsed)) return showAlert('Introduce un saldo válido.');
+        appData.saldoDia1 = parsed;
         const inputSaldo = document.getElementById('saldoDia1');
         if (appData.saldoDia1 > 0) {
             inputSaldo.value = formatMoney(appData.saldoDia1);
@@ -790,10 +621,11 @@
             inputSaldo.value = '';
         }
         guardarDatosFirebase();
-        showAlert("✅ Saldo de cuenta día 1 guardado correctamente.");
+        showAlert("✅ Saldo de cuenta a día 15 guardado correctamente.");
     };
 
     window.addIngreso = () => {
+        if (!dataReady) return;
         const descripcion = document.getElementById('descIngreso').value.trim();
         const tipo = document.getElementById('tipoIngreso').value;
         const cant = parseAmount(document.getElementById('cantIngreso').value);
@@ -807,52 +639,437 @@
     };
 
     window.deleteIngreso = (id) => {
-        appData.ingresos = appData.ingresos.filter(i => i.id !== id);
+        if (!dataReady) return;
+        const remaining = appData.ingresos.filter(i => i.id !== id);
+        if (totalCents(remaining) < totalCents(appData.distribuciones)) return showAlert('No puedes eliminar este ingreso: el total asignado superaría los ingresos.');
+        if (!confirm('¿Eliminar este ingreso?')) return;
+        appData.ingresos = remaining;
         updateUI();
         guardarDatosFirebase();
     };
 
-    window.addDistribucion = (tipo, inputDestId, inputBancoId, inputCantId) => {
-        const destino = document.getElementById(inputDestId).value.trim();
-        const banco = document.getElementById(inputBancoId).value;
-        const cant = parseAmount(document.getElementById(inputCantId).value);
+    const categories = [
+      {id:'Gastos',label:'Gastos corrientes',color:'var(--gastos)'},
+      {id:'Ahorro',label:'Ahorro',color:'var(--ahorro)'},
+      {id:'Ocio',label:'Ocio',color:'var(--ocio)'},
+      {id:'Otros',label:'Otros',color:'var(--otros)'}
+    ];
+    const collapsed = new Set();
+    let assignmentOpen = false, editingId = null, editingMonth = null;
+    const assignmentForm = byId('allocationForm');
+    const newHost = byId('newAssignmentHost');
+    const fields = {tipo:byId('assignmentCategory'),destino:byId('assignmentDestination'),banco:byId('assignmentBank'),cantidad:byId('assignmentAmount')};
+    const moneyInput = n => Number(n).toFixed(2).replace('.',',');
+    const findAssignment = id => appData.distribuciones.find(d => d.id === id);
+    const getAvailable = existing => totalCents(appData.ingresos) - totalCents(appData.distribuciones) + (existing ? cents(existing.cantidad):0);
 
-        if (!destino || !cant || cant <= 0) return alert('Introduce el concepto y una cantidad válida.');
+    function closeAssignmentForm() {
+        assignmentOpen = false; editingId = null; editingMonth = null;
+        newHost.appendChild(assignmentForm);
+        newHost.hidden = true; assignmentForm.hidden = true;
+        byId('assignmentError').hidden = true; byId('assignmentNote').hidden = true;
+    }
 
-        const totalIngresos = appData.ingresos.reduce((acc, curr) => acc + curr.cantidad, 0);
-        const totalDistribuido = appData.distribuciones.reduce((acc, curr) => acc + curr.cantidad, 0);
-        const restante = totalIngresos - totalDistribuido;
-
-        if (cant > restante) {
-            showAlert(`⚠️ No puedes asignar ${formatMoney(cant)}. Supera el disponible restante (${formatMoney(restante)}).`);
-            return;
+    function openAssignmentForm(id = null) {
+        if (!dataReady) return;
+        if (assignmentOpen && editingId === id) {fields.destino.focus();return;}
+        const existing = id === null ? null : findAssignment(id);
+        if (id !== null && !existing) return;
+        if (assignmentOpen && editingId !== id && !confirm('¿Descartar los cambios sin guardar?')) return;
+        assignmentOpen = true; editingId = id; editingMonth = appData.mes;
+        byId('assignmentFormTitle').textContent = existing ? 'Editar asignación' : 'Nueva asignación';
+        byId('saveAssignment').textContent = existing ? 'Guardar cambios' : 'Guardar asignación';
+        fields.tipo.value = existing?.tipo || (byId('assignmentFilterCategory').value !== 'all' ? byId('assignmentFilterCategory').value : 'Gastos');
+        fields.destino.value = existing?.destino || '';
+        // Preserve any legacy bank value not included in the standard list.
+        for (const opt of [...fields.banco.options]) if (opt.dataset.legacy) opt.remove();
+        if (existing?.banco && ![...fields.banco.options].some(o=>o.value===existing.banco)) {
+            const opt = new Option(existing.banco,existing.banco); opt.dataset.legacy='1'; fields.banco.add(opt);
         }
+        fields.banco.value = existing?.banco || 'BBVA';
+        fields.cantidad.value = existing ? moneyInput(existing.cantidad) : '';
+        byId('assignmentError').hidden = true;
+        if (existing) collapsed.delete(existing.tipo);
+        renderAssignments();
+        previewAssignment();
+        fields.destino.focus();
+    }
 
-        appData.distribuciones.push({
-            id: generateId(), tipo, destino, banco, cantidad: cant, transferido: false
-        });
+    function previewAssignment() {
+        const existing = editingId !== null ? findAssignment(editingId) : null;
+        const amount = parseAmount(fields.cantidad.value);
+        const remaining = getAvailable(existing) - (Number.isFinite(amount) ? cents(amount):0);
+        const display = byId('assignmentRemaining');
+        display.textContent = formatMoney(remaining/100);
+        display.style.color = remaining < 0 ? 'var(--danger)' : 'var(--success)';
+        const note = byId('assignmentNote');
+        const paymentChanged = existing?.transferido && (fields.destino.value.trim() !== existing.destino || fields.banco.value !== existing.banco || cents(amount) !== cents(existing.cantidad));
+        note.hidden = !paymentChanged;
+        note.textContent = paymentChanged ? 'Al cambiar el destino, el banco o el importe, la asignación volverá a estar pendiente de transferir.' : '';
+        byId('assignmentError').hidden = true;
+    }
 
-        document.getElementById(inputDestId).value = '';
-        document.getElementById(inputCantId).value = '';
-        updateUI();
+    assignmentForm.addEventListener('input',previewAssignment);
+    assignmentForm.addEventListener('change',previewAssignment);
+    byId('newAssignmentButton').addEventListener('click',()=>openAssignmentForm());
+    byId('cancelAssignment').addEventListener('click',()=>{closeAssignmentForm();renderAssignments();});
+    assignmentForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        if (!dataReady || !assignmentOpen || editingMonth !== appData.mes) return;
+        const existing = editingId !== null ? findAssignment(editingId) : null;
+        if (editingId !== null && !existing) return;
+        const tipo = fields.tipo.value, destino = fields.destino.value.trim(), banco = fields.banco.value;
+        const cantidad = parseAmount(fields.cantidad.value);
+        const error = byId('assignmentError');
+        const fail = msg => {error.textContent=msg;error.hidden=false;};
+        if (!categories.some(c=>c.id===tipo) || !destino || !banco || !Number.isFinite(cantidad) || cantidad<=0) return fail('Introduce el destino, el banco y un importe válido mayor que cero.');
+        if (cents(cantidad) > getAvailable(existing)) return fail('El importe supera el disponible para esta asignación ('+formatMoney(getAvailable(existing)/100)+').');
+        if (existing) {
+            const paymentChanged = destino !== existing.destino || banco !== existing.banco || cents(cantidad) !== cents(existing.cantidad);
+            Object.assign(existing,{tipo,destino,banco,cantidad,transferido:paymentChanged?false:!!existing.transferido});
+        } else appData.distribuciones.push({id:generateId(),tipo,destino,banco,cantidad,transferido:false});
+        closeAssignmentForm();
+        collapsed.delete(tipo);
+        // Keep the new or changed assignment visible after saving.
+        const categoryFilter = byId('assignmentFilterCategory');
+        if(categoryFilter.value!=='all' && categoryFilter.value!==tipo) categoryFilter.value=tipo;
+        const statusFilter=byId('assignmentFilterStatus');
+        if(statusFilter.value!=='all') statusFilter.value='all';
+        updateUI(false);
         guardarDatosFirebase();
-    };
+    });
 
     window.deleteDistribucion = (id) => {
+        if (!dataReady || !findAssignment(id)) return;
+        if (!confirm('¿Eliminar esta asignación?')) return;
+        if (editingId === id) closeAssignmentForm();
         appData.distribuciones = appData.distribuciones.filter(d => d.id !== id);
-        updateUI();
+        updateUI(false);
         guardarDatosFirebase();
     };
 
     window.toggleTransfer = (id) => {
-        const dist = appData.distribuciones.find(d => d.id === id);
+        if (!dataReady) return;
+        const dist = findAssignment(id);
         if (dist) {
             dist.transferido = !dist.transferido;
-            updateUI();
+            updateUI(false);
             guardarDatosFirebase();
         }
     };
 
+    function node(tag,className,text) {
+        const el=document.createElement(tag);
+        if(className) el.className=className;
+        if(text!==undefined) el.textContent=text;
+        return el;
+    }
+    function renderAssignments() {
+        // Park the form before rerendering so its fields/events survive.
+        newHost.appendChild(assignmentForm);
+        newHost.hidden = !(assignmentOpen && editingId === null);
+        assignmentForm.hidden = !assignmentOpen;
+        const cards=byId('assignmentRows');
+        cards.replaceChildren();
+        const filterCat=byId('assignmentFilterCategory').value;
+        const filterStatus=byId('assignmentFilterStatus').value;
+        const sort=byId('assignmentSort').value;
+        let shown=[];
+        for(const cat of categories){
+            if(filterCat!=='all' && filterCat!==cat.id && !(assignmentOpen && findAssignment(editingId)?.tipo===cat.id)) continue;
+            const all = appData.distribuciones.filter(d=>d.tipo===cat.id);
+            let visible = all.filter(d=>(filterStatus==='all'||(filterStatus==='done'?!!d.transferido:!d.transferido)) || (assignmentOpen && d.id===editingId));
+            if(sort==='destino'||sort==='banco') visible.sort((a,b)=>String(a[sort]).localeCompare(String(b[sort]),'es',{sensitivity:'base'}));
+            else if(sort==='amountDesc') visible.sort((a,b)=>cents(b.cantidad)-cents(a.cantidad));
+            else if(sort==='amountAsc') visible.sort((a,b)=>cents(a.cantidad)-cents(b.cantidad));
+            shown.push(...visible);
+            const card=node('section','category-card');
+            card.setAttribute('data-category',cat.id);
+            card.setAttribute('aria-label',cat.label);
+            const heading=node('h3','category-card-heading');
+            const toggle=node('button','group-toggle');toggle.type='button';
+            toggle.setAttribute('aria-expanded',String(!collapsed.has(cat.id)));
+            const titleWrap=node('span','group-title-wrap');
+            titleWrap.append(node('span','group-title',cat.label),node('span','group-count',visible.length+' '+(visible.length===1?'asignación':'asignaciones')));
+            const subtotal=node('span','group-total-wrap');
+            subtotal.append(node('span','group-subtotal-label',filterStatus==='all'?'Subtotal':'Subtotal filtrado'),node('span','group-total',formatMoney(totalCents(visible)/100)));
+            const chevron=node('span','chevron',collapsed.has(cat.id)?'›':'⌄');chevron.setAttribute('aria-hidden','true');
+            toggle.append(titleWrap,subtotal,chevron);
+            toggle.addEventListener('click',()=>{
+                if(assignmentOpen && findAssignment(editingId)?.tipo===cat.id){if(!confirm('¿Descartar los cambios sin guardar?'))return;closeAssignmentForm();}
+                collapsed.has(cat.id)?collapsed.delete(cat.id):collapsed.add(cat.id);
+                renderAssignments();
+            });
+            heading.append(toggle);card.append(heading);cards.append(card);
+            if(collapsed.has(cat.id)) continue;
+            const table=node('table','allocation-table');table.setAttribute('aria-label','Asignaciones de '+cat.label);
+            const thead=node('thead'), headerRow=node('tr');
+            const columns=[['Destino','28%',''],['Entidad bancaria','22%',''],['Importe','16%','money-col'],['Estado','17%',''],['Acciones','17%','']];
+            for(const [label,width,className] of columns){
+                const th=node('th',className,label);th.scope='col';th.style.width=width;
+                if(label==='Acciones') th.style.textAlign='right';
+                headerRow.append(th);
+            }
+            thead.append(headerRow);
+            const tbody=node('tbody');
+            table.append(thead,tbody);card.append(table);
+            if(!visible.length){const empty=node('tr','empty-row');const td=node('td','',all.length?'No hay asignaciones con este filtro.':'Sin asignaciones.');td.colSpan=5;empty.append(td);tbody.append(empty);}
+            for(const d of visible){
+                const row=node('tr','assignment-row');
+                const dest=node('td','destination',d.destino), bank=node('td','bank-cell',d.banco), amount=node('td','money-col',formatMoney(d.cantidad));
+                const statusCell=node('td','status-cell'), status=node('label','assignment-status'+(d.transferido?' done':''));
+                const check=node('input');check.type='checkbox';check.checked=!!d.transferido;check.setAttribute('aria-label','Marcar transferencia de '+d.destino);check.addEventListener('change',()=>window.toggleTransfer(d.id));
+                status.append(check,node('span','',d.transferido?'Transferido':'Pendiente'));statusCell.append(status);
+                const actions=node('td','action-cell'), wrap=node('div','row-actions');
+                const edit=node('button','edit-btn','Editar');edit.type='button';edit.setAttribute('aria-label','Editar '+d.destino);edit.addEventListener('click',()=>openAssignmentForm(d.id));
+                const del=node('button','remove-btn','×');del.type='button';del.setAttribute('aria-label','Eliminar '+d.destino);del.title='Eliminar asignación';del.addEventListener('click',()=>window.deleteDistribucion(d.id));
+                wrap.append(edit,del);actions.append(wrap);row.append(dest,bank,amount,statusCell,actions);tbody.append(row);
+                if(assignmentOpen && editingId===d.id){
+                    const editRow=node('tr','editing-row');const editCell=node('td');editCell.colSpan=5;editCell.append(assignmentForm);editRow.append(editCell);tbody.append(editRow);
+                }
+            }
+        }
+        byId('assignmentResultCount').textContent=shown.length+' '+(shown.length===1?'asignación':'asignaciones');
+        byId('assignmentShownTotal').textContent=formatMoney(totalCents(shown)/100);
+        if(assignmentOpen) previewAssignment();
+    }
+    for(const id of ['assignmentFilterCategory','assignmentFilterStatus','assignmentSort']) byId(id).addEventListener('change',renderAssignments);
+
+    // Fase 3: destinos habituales y copia del mes anterior.
+    const batchDialog=byId('batchDialog');
+    let batchMode=null, batchItems=[], habitItems=[], habitEditId=null;
+    let batchUid=null, batchMonth=null, batchGeneration=0, batchBusy=false, batchReady=false;
+    const validMonth=m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m));
+    const previousMonth=m=>{
+        const [year,month]=m.split('-').map(Number);
+        return month===1 ? (year-1)+'-12' : year+'-'+String(month-1).padStart(2,'0');
+    };
+    const monthName=m=>{
+        const [year,month]=m.split('-').map(Number);
+        return new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(new Date(year,month-1,1));
+    };
+    const normalizeText=v=>String(v??'').trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('es');
+    const destinationKey=d=>JSON.stringify([d.tipo,normalizeText(d.destino),normalizeText(d.banco)]);
+    const categoryLabel=t=>categories.find(c=>c.id===t)?.label||t;
+    const validDestination=d=>d && categories.some(c=>c.id===d.tipo) && typeof d.destino==='string' && d.destino.trim() && typeof d.banco==='string' && d.banco.trim() && Number.isFinite(Number(d.cantidad)) && Number(d.cantidad)>0 && Number.isSafeInteger(cents(d.cantidad));
+    const asList=value=>Array.isArray(value)?value.filter(Boolean):Object.values(value||{}).filter(Boolean);
+    const cleanDestination=d=>({tipo:d.tipo,destino:d.destino.trim(),banco:d.banco.trim(),cantidad:cents(d.cantidad)/100});
+    function aggregateDestinations(items){
+        const groups=new Map();
+        for(const d of asList(items)){
+            if(!validDestination(d)) continue;
+            const key=destinationKey(d), old=groups.get(key);
+            if(old) old.cantidad=(cents(old.cantidad)+cents(d.cantidad))/100;
+            else groups.set(key,cleanDestination(d));
+        }
+        return [...groups.values()];
+    }
+    function habitualRef(uid){return ref(db,'usuarios/'+uid+'/destinosHabituales');}
+    function activeBatch(gen=batchGeneration){
+        return gen===batchGeneration && batchMode!==null && dataReady && currentUser?.uid===batchUid && appData.mes===batchMonth;
+    }
+    function batchMessage(msg='',success=false){
+        const el=byId('batchMessage');el.hidden=!msg;el.textContent=msg;el.classList.toggle('success',success);
+    }
+    function setBatchBusy(busy){
+        batchBusy=busy;
+        for(const id of ['batchClose','batchCancel','habitNew','habitFromMonth','habitSave','habitCancel','batchSelectAll','batchSelectNone']) byId(id).disabled=busy||(!batchReady && !['batchClose','batchCancel'].includes(id));
+        byId('batchList').querySelectorAll('input,button').forEach(el=>{el.disabled=busy||el.dataset.duplicate==='1';});
+        updateBatchTotals();
+    }
+    function clearHabitForm(){habitEditId=null;byId('habitForm').hidden=true;}
+    function closeBatch(force=false){
+        if(batchBusy&&!force)return;
+        if(!force&&!byId('habitForm').hidden&&!confirm('¿Cerrar y descartar los cambios sin guardar?'))return;
+        batchGeneration++;batchMode=null;batchReady=false;batchBusy=false;batchItems=[];habitItems=[];batchUid=null;batchMonth=null;
+        clearHabitForm();batchMessage();
+        if(batchDialog.open)batchDialog.close();
+    }
+    function isDuplicate(d){return appData.distribuciones.some(x=>destinationKey(x)===destinationKey(d));}
+    function buildBatch(items,preserve=false){
+        const drafts=new Map(preserve?batchItems.map(d=>[d.id,d]):[]);
+        batchItems=items.map(d=>{
+            const old=drafts.get(d.id);
+            const same=old&&destinationKey(old)===destinationKey(d)&&cents(old.cantidad)===cents(d.cantidad);
+            return {...cleanDestination(d),id:d.id||generateId(),amountText:same?old.amountText:moneyInput(d.cantidad),selected:!isDuplicate(d)&&(same?old.selected:true)};
+        });
+        renderBatchList();
+    }
+    function updateBatchTotals(){
+        const available=getAvailable(null);
+        let selected=0,total=0,valid=true;
+        for(const d of batchItems){
+            if(!d.selected||isDuplicate(d))continue;
+            selected++;
+            const amount=parseAmount(d.amountText);
+            if(!Number.isFinite(amount)||amount<=0)valid=false;
+            else total+=cents(amount);
+        }
+        byId('batchAvailable').textContent=formatMoney(available/100);
+        byId('batchSelectedTotal').textContent=formatMoney(total/100);
+        byId('batchAfter').textContent=valid?formatMoney((available-total)/100):'Revisar importe';
+        byId('batchAfter').style.color=!valid||total>available?'var(--danger)':'var(--success)';
+        byId('batchSelectionCount').textContent=selected+' '+(selected===1?'destino seleccionado':'destinos seleccionados');
+        byId('batchApply').disabled=batchBusy||!batchReady||selected===0||!valid||total>available||!Number.isSafeInteger(total)||!byId('habitForm').hidden;
+    }
+    function renderBatchList(){
+        const list=byId('batchList');list.replaceChildren();
+        if(!batchItems.length) list.append(node('div','batch-empty',batchMode==='habit'?'Todavía no tienes destinos habituales. Crea uno o guarda los destinos de este mes.':'No hay asignaciones reutilizables en el mes anterior.'));
+        for(const d of batchItems){
+            const duplicate=isDuplicate(d);
+            if(duplicate)d.selected=false;
+            const row=node('div','batch-row'+(duplicate?' is-duplicate':''));
+            const check=node('input');check.type='checkbox';check.checked=d.selected;check.disabled=duplicate||batchBusy;check.dataset.duplicate=duplicate?'1':'0';
+            check.setAttribute('aria-label','Seleccionar '+d.destino);
+            check.addEventListener('change',()=>{d.selected=check.checked;updateBatchTotals();});
+            const details=node('div'), meta=node('div','batch-meta');
+            const dot=node('span','dot');dot.style.background=categories.find(c=>c.id===d.tipo)?.color||'var(--muted)';
+            meta.append(dot,node('span','',categoryLabel(d.tipo)+' · '+d.banco));
+            details.append(node('div','batch-destination',d.destino),meta);
+            if(duplicate) details.append(node('div','batch-duplicate','Ya existe en este mes'));
+            const amount=node('input','batch-amount');amount.type='text';amount.inputMode='decimal';amount.value=d.amountText;
+            amount.setAttribute('aria-label','Importe para este mes: '+d.destino);amount.disabled=duplicate||batchBusy;amount.dataset.duplicate=duplicate?'1':'0';
+            amount.addEventListener('input',()=>{d.amountText=amount.value;updateBatchTotals();});
+            row.append(check,details,amount);
+            if(batchMode==='habit'){
+                const actions=node('div','batch-actions');
+                const edit=node('button','edit-btn','Editar');edit.type='button';edit.disabled=batchBusy;edit.addEventListener('click',()=>openHabitForm(d.id));
+                const del=node('button','remove-btn','×');del.type='button';del.disabled=batchBusy;del.setAttribute('aria-label','Eliminar destino habitual '+d.destino);del.addEventListener('click',()=>removeHabit(d.id));
+                actions.append(edit,del);row.append(actions);
+            }
+            list.append(row);
+        }
+        updateBatchTotals();
+    }
+    async function openBatch(mode){
+        if(!dataReady||!currentUser||!validMonth(appData.mes)||batchBusy)return;
+        if(assignmentOpen){if(!confirm('¿Descartar los cambios de asignación sin guardar?'))return;closeAssignmentForm();renderAssignments();}
+        const generation=++batchGeneration;
+        batchMode=mode;batchUid=currentUser.uid;batchMonth=appData.mes;batchReady=false;batchItems=[];habitItems=[];
+        clearHabitForm();batchMessage();
+        const from=previousMonth(batchMonth);
+        byId('batchTitle').textContent=mode==='habit'?'Destinos habituales':'Copiar mes anterior';
+        byId('habitTools').hidden=mode!=='habit';
+        byId('batchInfo').textContent=mode==='habit'?'Selecciona destinos y ajusta los importes para este mes. Editar un destino habitual no modifica meses anteriores.':'Desde '+monthName(from)+' hacia '+monthName(batchMonth)+'. Si un destino se repite en el mes de origen, se suman sus importes.';
+        byId('batchList').replaceChildren(node('div','batch-empty','Cargando…'));
+        if(!batchDialog.open)batchDialog.showModal();
+        setBatchBusy(true);byId('batchClose').disabled=false;byId('batchCancel').disabled=false;
+        try{
+            const snap=await get(mode==='habit'?habitualRef(batchUid):ref(db,'usuarios/'+batchUid+'/presupuestos/'+from));
+            if(!activeBatch(generation))return;
+            const raw=snap.exists()?snap.val():null;
+            if(mode==='habit'){
+                habitItems=asList(raw?.items).filter(validDestination).map(d=>({...cleanDestination(d),id:typeof d.id==='string'&&d.id?d.id:generateId()}));
+                buildBatch(habitItems);
+            }else buildBatch(aggregateDestinations(raw?.distribuciones));
+            batchReady=true;
+        }catch(error){
+            if(!activeBatch(generation))return;
+            console.error('Error al cargar destinos:',error);
+            byId('batchList').replaceChildren();
+            batchMessage(mode==='habit'?'No se pudieron leer los destinos habituales de Firebase. Comprueba la conexión o los permisos de la base de datos.':'No se pudo leer el mes anterior. Comprueba la conexión.');
+        }finally{if(activeBatch(generation))setBatchBusy(false);}
+    }
+    function openHabitForm(id=null){
+        if(!batchReady||batchBusy||batchMode!=='habit')return;
+        const item=id===null?null:habitItems.find(d=>d.id===id);
+        if(id!==null&&!item)return;
+        if(!byId('habitForm').hidden&&!confirm('¿Descartar los cambios del destino habitual?'))return;
+        habitEditId=id;
+        byId('habitFormTitle').textContent=item?'Editar destino habitual':'Nuevo destino habitual';
+        byId('habitCategory').value=item?.tipo||'Gastos';
+        byId('habitDestination').value=item?.destino||'';
+        const bank=byId('habitBank');
+        for(const opt of [...bank.options])if(opt.dataset.legacy)opt.remove();
+        if(item?.banco&&![...bank.options].some(o=>o.value===item.banco)){const opt=new Option(item.banco,item.banco);opt.dataset.legacy='1';bank.add(opt);}
+        bank.value=item?.banco||'BBVA';byId('habitAmount').value=item?moneyInput(item.cantidad):'';
+        byId('habitForm').hidden=false;batchMessage();updateBatchTotals();byId('habitDestination').focus();
+    }
+    async function persistHabits(next,msg){
+        if(!activeBatch()||!batchReady||batchBusy||batchMode!=='habit')return false;
+        const generation=batchGeneration,uid=batchUid;
+        setBatchBusy(true);batchMessage();
+        try{
+            await set(habitualRef(uid),{items:next});
+            if(!activeBatch(generation))return false;
+            habitItems=next;clearHabitForm();buildBatch(habitItems,true);
+            batchMessage(msg,true);
+            return true;
+        }catch(error){
+            if(activeBatch(generation))batchMessage('No se guardaron los destinos habituales. Comprueba la conexión o los permisos de Firebase.');
+            console.error('Error al guardar destinos:',error);return false;
+        }finally{if(activeBatch(generation))setBatchBusy(false);}
+    }
+    async function saveHabit(event){
+        event.preventDefault();
+        if(!activeBatch()||batchBusy||!batchReady)return;
+        const item={id:habitEditId||generateId(),tipo:byId('habitCategory').value,destino:byId('habitDestination').value.trim(),banco:byId('habitBank').value,cantidad:parseAmount(byId('habitAmount').value)};
+        if(!validDestination(item))return batchMessage('Introduce un concepto, una entidad bancaria y un importe válido mayor que cero.');
+        if(habitItems.some(d=>d.id!==habitEditId&&destinationKey(d)===destinationKey(item)))return batchMessage('Este destino habitual ya existe con la misma categoría y banco.');
+        const next=habitEditId===null?[...habitItems,item]:habitItems.map(d=>d.id===habitEditId?item:d);
+        await persistHabits(next,'Destino habitual guardado.');
+    }
+    async function removeHabit(id){
+        if(!activeBatch()||batchBusy||!batchReady)return;
+        if(!byId('habitForm').hidden&&!confirm('¿Descartar los cambios sin guardar del formulario?'))return;
+        if(!habitItems.some(d=>d.id===id)||!confirm('¿Eliminar este destino habitual? No se eliminarán asignaciones de ningún mes.'))return;
+        await persistHabits(habitItems.filter(d=>d.id!==id),'Destino habitual eliminado.');
+    }
+    async function habitsFromMonth(){
+        if(!activeBatch()||batchBusy||!batchReady)return;
+        if(!byId('habitForm').hidden&&!confirm('¿Descartar los cambios sin guardar del formulario?'))return;
+        const existing=new Set(habitItems.map(destinationKey));
+        const additions=aggregateDestinations(appData.distribuciones).filter(d=>!existing.has(destinationKey(d))).map(d=>({...d,id:generateId()}));
+        if(!additions.length)return batchMessage('No hay destinos nuevos en este mes para guardar como habituales.');
+        if(!confirm('¿Guardar '+additions.length+' destinos del mes como habituales? Los destinos habituales existentes conservarán sus importes.'))return;
+        await persistHabits([...habitItems,...additions],additions.length+' destinos habituales guardados.');
+    }
+    async function applyBatch(){
+        if(!activeBatch()||!batchReady||batchBusy||!byId('habitForm').hidden)return;
+        const seen=new Set(appData.distribuciones.map(destinationKey));
+        const additions=[];let total=0;
+        for(const d of batchItems.filter(d=>d.selected)){
+            const key=destinationKey(d);
+            if(seen.has(key))continue;
+            const cantidad=parseAmount(d.amountText);
+            const item={...cleanDestination(d),id:generateId(),cantidad,transferido:false};
+            if(!validDestination(item))return batchMessage('Revisa los importes seleccionados.');
+            seen.add(key);total+=cents(cantidad);additions.push(item);
+        }
+        if(!additions.length)return batchMessage('No hay destinos nuevos seleccionados.');
+        if(!Number.isSafeInteger(total)||total>getAvailable(null))return batchMessage('El total seleccionado supera el disponible del mes.');
+        if(!confirm('¿Añadir '+additions.length+' asignaciones por '+formatMoney(total/100)+' a '+monthName(batchMonth)+'? Todas quedarán pendientes de transferir.'))return;
+        const next={...appData,distribuciones:[...appData.distribuciones,...additions]};
+        const generation=batchGeneration,uid=batchUid,month=batchMonth;
+        setBatchBusy(true);batchMessage();
+        try{
+            await set(ref(db,'usuarios/'+uid+'/presupuestos/'+month),next);
+            if(!activeBatch(generation))return;
+            appData=next;
+            for(const d of additions)collapsed.delete(d.tipo);
+            byId('assignmentFilterCategory').value='all';byId('assignmentFilterStatus').value='all';
+            closeBatch(true);updateUI(false);
+            showAlert('✅ '+additions.length+' asignaciones añadidas al mes.');
+        }catch(error){
+            if(activeBatch(generation))batchMessage('No se confirmaron las asignaciones en Firebase. Revisa la conexión antes de volver a intentarlo.');
+            console.error('Error al guardar distribución múltiple:',error);
+        }finally{if(activeBatch(generation))setBatchBusy(false);}
+    }
+
+    byId('habitButton').addEventListener('click',()=>openBatch('habit'));
+    byId('copyPreviousButton').addEventListener('click',()=>openBatch('previous'));
+    byId('batchClose').addEventListener('click',()=>closeBatch(!batchReady));
+    byId('batchCancel').addEventListener('click',()=>closeBatch(!batchReady));
+    batchDialog.addEventListener('cancel',e=>{e.preventDefault();closeBatch(!batchReady);});
+    byId('habitNew').addEventListener('click',()=>openHabitForm());
+    byId('habitCancel').addEventListener('click',()=>{clearHabitForm();batchMessage();updateBatchTotals();});
+    byId('habitFromMonth').addEventListener('click',habitsFromMonth);
+    byId('habitForm').addEventListener('submit',saveHabit);
+    byId('batchSelectAll').addEventListener('click',()=>{if(batchBusy||!batchReady)return;for(const d of batchItems)d.selected=!isDuplicate(d);renderBatchList();});
+    byId('batchSelectNone').addEventListener('click',()=>{if(batchBusy||!batchReady)return;for(const d of batchItems)d.selected=false;renderBatchList();});
+    byId('batchApply').addEventListener('click',applyBatch);
+
+    function escapeHTML(value) {return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function updateUI(syncInput = true) {
         if (syncInput) {
             const inputSaldo = document.getElementById('saldoDia1');
@@ -861,19 +1078,19 @@
             }
         }
 
-        const totalIngresos = appData.ingresos.reduce((acc, curr) => acc + curr.cantidad, 0);
+        const totalIngresos = totalCents(appData.ingresos)/100;
         
         let totalGastos = 0, totalAhorro = 0, totalOcio = 0, totalOtros = 0;
 
         appData.distribuciones.forEach(d => {
-            if (d.tipo === 'Gastos') totalGastos += d.cantidad;
-            if (d.tipo === 'Ahorro') totalAhorro += d.cantidad;
-            if (d.tipo === 'Ocio') totalOcio += d.cantidad;
-            if (d.tipo === 'Otros') totalOtros += d.cantidad;
+            if (d.tipo === 'Gastos') totalGastos += cents(d.cantidad)/100;
+            if (d.tipo === 'Ahorro') totalAhorro += cents(d.cantidad)/100;
+            if (d.tipo === 'Ocio') totalOcio += cents(d.cantidad)/100;
+            if (d.tipo === 'Otros') totalOtros += cents(d.cantidad)/100;
         });
 
-        const totalDistribuido = totalGastos + totalAhorro + totalOcio + totalOtros;
-        const restante = totalIngresos - totalDistribuido;
+        const totalDistribuido = totalCents(appData.distribuciones)/100;
+        const restante = (totalCents(appData.ingresos)-totalCents(appData.distribuciones))/100;
 
         document.getElementById('totIngresos').innerText = formatMoney(totalIngresos);
         document.getElementById('totDistribuido').innerText = formatMoney(totalDistribuido);
@@ -881,7 +1098,33 @@
         elRestante.innerText = formatMoney(restante);
         elRestante.style.color = restante < 0 ? '#dc3545' : '#2b8a3e';
 
-        const calcPct = (val) => totalIngresos > 0 ? ((val / totalIngresos) * 100).toFixed(1) + '%' : '0%';
+        const transferido = totalCents(appData.distribuciones.filter(d => d.transferido))/100;
+        const pendiente = totalCents(appData.distribuciones.filter(d => !d.transferido))/100;
+        const pct = totalIngresos > 0 ? totalDistribuido / totalIngresos * 100 : 0;
+        const percentFormat = n => new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(n);
+        document.getElementById('totPendiente').textContent = formatMoney(pendiente);
+        document.getElementById('transferNote').textContent = formatMoney(transferido) + ' transferidos';
+        document.getElementById('incomeCount').textContent = appData.ingresos.length + (appData.ingresos.length === 1 ? ' ingreso' : ' ingresos');
+        document.getElementById('allocationCount').textContent = appData.distribuciones.length + (appData.distribuciones.length === 1 ? ' asignación' : ' asignaciones');
+        document.getElementById('allocationPct').textContent = percentFormat(pct) + ' % asignado';
+        document.getElementById('remainingNote').textContent = restante < -0.005 ? 'Presupuesto excedido' : restante <= 0.005 && totalIngresos > 0 ? 'Presupuesto distribuido' : 'Del ingreso mensual';
+        elRestante.style.color = restante < -0.005 ? 'var(--danger)' : 'var(--primary)';
+        if (appData.mes) {
+            const [year,month] = appData.mes.split('-').map(Number);
+            if (year && month >= 1 && month <= 12) {
+                const period = new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(new Date(year,month-1,1));
+                document.getElementById('periodLabel').textContent = period.charAt(0).toUpperCase()+period.slice(1);
+            }
+        }
+        const categoryTotals = {Gastos:totalGastos,Ahorro:totalAhorro,Ocio:totalOcio,Otros:totalOtros};
+        const barDenominator = Math.max(totalIngresos,totalDistribuido,0);
+        for (const [cat,total] of Object.entries(categoryTotals)) {
+            document.getElementById('sum'+cat).textContent = formatMoney(total);
+            document.getElementById('bar'+cat).style.width = (barDenominator > 0 ? Math.max(0,total / barDenominator * 100) : 0) + '%';
+        }
+        document.getElementById('allocationBar').setAttribute('aria-label', percentFormat(pct) + ' % de ingresos asignados. Disponible: '+formatMoney(restante));
+
+        const calcPct = (val) => totalIngresos > 0 ? percentFormat(val / totalIngresos * 100) + '%' : '0%';
         document.getElementById('pctGastos').innerText = calcPct(totalGastos);
         document.getElementById('pctAhorro').innerText = calcPct(totalAhorro);
         document.getElementById('pctOcio').innerText = calcPct(totalOcio);
@@ -891,44 +1134,21 @@
             <li class="record-item">
                 <div class="record-info">
                     <div class="record-header-info">
-                        <span class="badge badge-ingreso">${i.tipo}</span>
-                        ${i.descripcion ? `<strong>${i.descripcion}</strong>` : ''}
+                        <span class="badge badge-ingreso">${escapeHTML(i.tipo)}</span>
+                        ${i.descripcion ? `<strong>${escapeHTML(i.descripcion)}</strong>` : ''}
                     </div>
-                    <span style="font-size: 13px; color: #333;">${formatMoney(i.cantidad)}</span>
+                    <span class="record-amount">${formatMoney(i.cantidad)}</span>
                 </div>
-                <button class="delete-btn" onclick="window.deleteIngreso('${i.id}')">X</button>
+                <button class="delete-btn" data-income-id="${escapeHTML(i.id)}" aria-label="Eliminar registro" title="Eliminar registro">×</button>
             </li>
-        `).join('');
+        `).join('') || '<li class="empty-state">No hay ingresos registrados.</li>';
 
-        renderCategoryList('Gastos', 'listaGastos');
-        renderCategoryList('Ahorro', 'listaAhorro');
-        renderCategoryList('Ocio', 'listaOcio');
-        renderCategoryList('Otros', 'listaOtros');
-    }
-
-    function renderCategoryList(tipoCat, elementId) {
-        const items = appData.distribuciones.filter(d => d.tipo === tipoCat);
-        document.getElementById(elementId).innerHTML = items.map(d => `
-            <li class="record-item" style="opacity: ${d.transferido ? '0.5' : '1'}">
-                <div class="record-info">
-                    <div class="record-header-info">
-                        <strong>${d.destino}</strong>
-                        <span class="bank-tag">${d.banco}</span>
-                    </div>
-                    <span style="font-size: 13px; color: #333;">${formatMoney(d.cantidad)}</span>
-                </div>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <label class="transfer-check">
-                        <input type="checkbox" ${d.transferido ? 'checked' : ''} onchange="window.toggleTransfer('${d.id}')">
-                        Trf.
-                    </label>
-                    <button class="delete-btn" onclick="window.deleteDistribucion('${d.id}')">X</button>
-                </div>
-            </li>
-        `).join('');
+        byId('listaIngresos').querySelectorAll('[data-income-id]').forEach(button=>button.addEventListener('click',()=>window.deleteIngreso(button.dataset.incomeId)));
+        renderAssignments();
     }
 
     window.exportJSON = () => {
+        if (!dataReady) return;
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
         const downloadAnchorNode = document.createElement('a');
         downloadAnchorNode.setAttribute("href", dataStr);
@@ -939,14 +1159,18 @@
     };
 
     window.importJSON = (event) => {
+        if (!dataReady) return;
+        const importedFor = appData.mes, importedUser = currentUser?.uid;
         const file = event.target.files[0];
         if (!file) return;
 
         const reader = new FileReader();
         reader.onload = function(e) {
             try {
+                if (!dataReady || appData.mes !== importedFor || currentUser?.uid !== importedUser) return;
                 const parsed = JSON.parse(e.target.result);
-                if (parsed.ingresos && parsed.distribuciones) {
+                if (validMonth(parsed.mes) && Array.isArray(parsed.ingresos) && Array.isArray(parsed.distribuciones)) {
+                    closeAssignmentForm();
                     appData = parsed;
                     if (appData.saldoDia1 === undefined) appData.saldoDia1 = 0;
                     if (appData.mes) syncSelectsConJSON(appData.mes);
@@ -962,6 +1186,28 @@
         reader.readAsText(file);
         event.target.value = '';
     };
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            currentUser = user;
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            document.getElementById('userEmailDisplay').innerText = user.email;
+            
+            if (!appData.mes) inicializarSelectorFechas();
+            else cargarDatosFirebase();
+        } else {
+            currentUser = null;
+            loadGeneration++;
+            dataReady = false;
+            closeAssignmentForm();
+            closeBatch(true);
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+        }
+    });
+
 </script>
 
 </body>
